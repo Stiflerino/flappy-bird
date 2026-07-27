@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flappy Bird Clone</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Flappy Bird</h1>
+      <div id="game" class="game">
+        <div class="scoreboard">
+          <div id="score" class="score">0</div>
+          <div id="bestScore" class="best-score">Best: 0</div>
+        </div>
+        <div id="bird" class="bird"></div>
+        <div id="startScreen" class="overlay">
+          <p>Apasă oriunde pentru a începe</p>
+        </div>
+        <div id="gameOver" class="overlay hidden">
+          <p>Game Over</p>
+          <button id="restartBtn">Încearcă din nou</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

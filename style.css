@@ -1,0 +1,149 @@
+:root {
+  color-scheme: dark;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #74c0fc 0%, #2f6f9e 100%);
+  color: white;
+}
+
+.app {
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 16px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.game {
+  position: relative;
+  width: min(92vw, 420px);
+  aspect-ratio: 9 / 16;
+  max-height: 760px;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 4px solid #fff;
+  background: linear-gradient(180deg, #8ed7ff 0%, #d8f3ff 100%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+  user-select: none;
+}
+
+.game::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, transparent 45%, rgba(0, 0, 0, 0.08) 100%);
+  pointer-events: none;
+}
+
+.scoreboard {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.score {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.best-score {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 4px;
+  opacity: 0.95;
+}
+
+.bird {
+  position: absolute;
+  left: 90px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff7b2 0%, #ffcf4d 25%, #ff9800 70%, #cc6a00 100%);
+  border: 2px solid #8d4300;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  z-index: 3;
+  transition: transform 0.12s ease;
+  animation: bob 0.25s ease-in-out infinite alternate;
+}
+
+.bird.jump {
+  transform: scale(1.08) rotate(-18deg);
+}
+
+.pipe-group {
+  position: absolute;
+  width: 56px;
+  height: 100%;
+  z-index: 2;
+}
+
+.pipe {
+  position: absolute;
+  width: 56px;
+  background: linear-gradient(180deg, #4caf50 0%, #2e7d32 100%);
+  border: 3px solid #1b5e20;
+  border-radius: 12px;
+  z-index: 2;
+}
+
+.pipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.18) 50%, transparent 100%);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 5;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+button {
+  margin-top: 12px;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #08304d;
+  background: #fff;
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
